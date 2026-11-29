@@ -18,12 +18,12 @@ class Sorgente:
             df_mensile['Julian Date'], df_mensile['Photon Flux [0.1-100 GeV](photons cm-2 s-1)'])
 
     def pulisci(self, x, y):
-       x = pd.to_numeric(x, errors='coerce').to_numpy(dtype=float) #capire come funziona
-       y = pd.to_numeric(y, errors='coerce').to_numpy(dtype=float)
+       x = pd.to_numeric(x, errors='coerce').to_numpy(dtype=float) # sostituisce NaN ai dati che non sono covertibili
+       y = pd.to_numeric(y, errors='coerce').to_numpy(dtype=float) # in virgola mobile e ne crea un array numpy
 
-       mask = ~np.isnan(x) & ~np.isnan(y)
+       mask = ~np.isnan(x) & ~np.isnan(y) #restituisce solo i non-Nan
 
-       mask = mask & (y > 0)
+       mask = mask & (y > 0) #tiene solo le y valide positive
 
        return x[mask], y[mask]
 
